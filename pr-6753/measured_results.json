@@ -1,29 +1,64 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "pr": "sgl-project/sglang-omni#6753",
   "base_commit": "a59fcc43341fd143e79ac5444ea63e4e2016be3b",
   "head_commit": "4d2dfc67631917ea554e779cf7e6770ba6015943",
   "protocol": "interleaved A1 -> B1 -> B2 -> A2, fresh servers, --vocoder.process vocoder, deterministic",
   "status": "MEASURED",
-  "hardware_notes": "NVIDIA L4 (sm_89, 22.03 GiB, driver 580.82.07) · A100/H100 capacity refused",
+  "hardware_notes": "L4 (SM89 · 22.03 GiB · BF16) · T4 (SM75 · FP16): pytest 464 pass / serve >380s (0.30 CU) · Refused (0.00 CU): A100/H100/G4",
   "skus_attempted": [
     "L4",
     "A100",
-    "H100"
+    "H100",
+    "G4",
+    "T4"
   ],
   "skus_measured": [
     "L4"
   ],
+  "bf16_skus": [
+    "L4"
+  ],
+  "fp16_skus": [],
+  "skus_partial": [
+    {
+      "sku": "T4",
+      "gpu_name": "Tesla T4",
+      "sm": "sm_75",
+      "vram_gib": 14.56,
+      "dtype": "float16",
+      "cu_drop": 0.3,
+      "pytest": {
+        "exit_code": 0,
+        "summary": "464 passed, 15 skipped, 4 warnings in 160.31s (0:02:40)"
+      },
+      "observed_before_loads": [
+        "process-pipeline",
+        "stage-vocoder"
+      ],
+      "server_status": "custom_voice_06b/A1(Before) loaded Talker + Vocoder speech_tokenizer then timed out (>381 s) in HTTP warmup (rc=21)",
+      "test_exit": 21
+    }
+  ],
   "skus_refused": [
     {
       "sku": "A100",
-      "reason": "Allocation refused (precondition failed)"
+      "reason": "Allocation refused (precondition failed)",
+      "cu_drop": 0.0
     },
     {
       "sku": "H100",
-      "reason": "Allocation refused (precondition failed)"
+      "reason": "Allocation refused (precondition failed)",
+      "cu_drop": 0.0
+    },
+    {
+      "sku": "G4",
+      "reason": "Allocation refused (precondition failed)",
+      "cu_drop": 0.0
     }
   ],
+  "skus_skipped_budget": [],
+  "new_cu_drop_total": 0.3,
   "static_speech_tokenizer_runtime": {
     "checkpoint": "identical across 0.6B-CustomVoice / 1.7B-VoiceDesign / 0.6B-Base",
     "file_bytes": 682293092,
@@ -38,8 +73,77 @@
     "dtype_breakdown": "100% F32 on disk (682,229,764 tensor bytes)",
     "disk_bytes_0_6b_customvoice": 682293092
   },
+  "bf16_avg_deltas": {
+    "custom_voice_06b": {
+      "server_ready_s": {
+        "n_skus": 1,
+        "mean_delta": -0.3,
+        "mean_pct": -0.31
+      },
+      "total_vram_steady_mib": {
+        "n_skus": 1,
+        "mean_delta": -394.0,
+        "mean_pct": -5.31
+      },
+      "talker_vram_steady_mib": {
+        "n_skus": 1,
+        "mean_delta": -394.0,
+        "mean_pct": -6.44
+      },
+      "talker_rss_mib": {
+        "n_skus": 1,
+        "mean_delta": -40.7,
+        "mean_pct": -1.79
+      }
+    },
+    "voice_design_17b": {
+      "server_ready_s": {
+        "n_skus": 1,
+        "mean_delta": -0.55,
+        "mean_pct": -0.54
+      },
+      "total_vram_steady_mib": {
+        "n_skus": 1,
+        "mean_delta": -434.0,
+        "mean_pct": -4.74
+      },
+      "talker_vram_steady_mib": {
+        "n_skus": 1,
+        "mean_delta": -434.0,
+        "mean_pct": -5.3
+      },
+      "talker_rss_mib": {
+        "n_skus": 1,
+        "mean_delta": -43.0,
+        "mean_pct": -1.74
+      }
+    },
+    "base_06b": {
+      "server_ready_s": {
+        "n_skus": 1,
+        "mean_delta": -1.0,
+        "mean_pct": -0.97
+      },
+      "total_vram_steady_mib": {
+        "n_skus": 1,
+        "mean_delta": 0.0,
+        "mean_pct": 0.0
+      },
+      "talker_vram_steady_mib": {
+        "n_skus": 1,
+        "mean_delta": 0.0,
+        "mean_pct": 0.0
+      },
+      "talker_rss_mib": {
+        "n_skus": 1,
+        "mean_delta": 2.8,
+        "mean_pct": 0.09
+      }
+    }
+  },
   "per_sku": {
     "L4": {
+      "sku": "L4",
       "env": {
         "gpu_name": "NVIDIA L4",
         "sm": "sm_89",
@@ -53,13 +157,16 @@
         "qwen_tts": "0.1.1",
         "python": "3.12.3",
         "base_commit": "a59fcc43341fd143e79ac5444ea63e4e2016be3b",
-        "patched_tree": "8ddc250d3c5168a557291812963685ca2af8fac8"
+        "patched_tree": "8ddc250d3c5168a557291812963685ca2af8fac8",
+        "dtype": "bfloat16",
+        "label_short": "L4 (SM89 · BF16)"
       },
       "pytest": {
         "exit_code": 0,
         "summary": "464 passed, 15 skipped, 4 warnings in 127.36s (0:02:07)"
       },
       "elapsed_s": 1552,
+      "cu_drop": 1.2,
       "static_tokenizers": {
         "custom_voice_06b": {
           "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
@@ -338,6 +445,50 @@
               "wp": 0.441376,
               "sha": "e3d152cae67425a2"
             }
+          },
+          "stage_summary": {
+            "total_s": {
+              "before": 97.66,
+              "after": 97.36
+            },
+            "services_s": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "pipeline_s": {
+              "before": 67.9,
+              "after": 67.57
+            },
+            "http_warmup_s": {
+              "before": 29.75,
+              "after": 29.79
+            }
+          },
+          "alloc_summary": {
+            "talker_alloc_mib": {
+              "before": 5692.7,
+              "after": 5363.7
+            },
+            "talker_max_alloc_mib": {
+              "before": 5692.7,
+              "after": 5363.7
+            },
+            "talker_reserved_mib": {
+              "before": 5878.0,
+              "after": 5484.0
+            },
+            "talker_max_reserved_mib": {
+              "before": 5878.0,
+              "after": 5484.0
+            },
+            "talker_cache_mib": {
+              "before": 185.3,
+              "after": 120.3
+            },
+            "talker_cuda_ctx_mib": {
+              "before": 242.0,
+              "after": 242.0
+            }
           }
         },
         "voice_design_17b": {
@@ -573,6 +724,50 @@
               "wp": 0.777313,
               "sha": "ee0d5c75358afab1"
             }
+          },
+          "stage_summary": {
+            "total_s": {
+              "before": 102.53,
+              "after": 101.98
+            },
+            "services_s": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "pipeline_s": {
+              "before": 67.49,
+              "after": 66.97
+            },
+            "http_warmup_s": {
+              "before": 35.03,
+              "after": 35.01
+            }
+          },
+          "alloc_summary": {
+            "talker_alloc_mib": {
+              "before": 7708.2,
+              "after": 7379.9
+            },
+            "talker_max_alloc_mib": {
+              "before": 7708.2,
+              "after": 7379.9
+            },
+            "talker_reserved_mib": {
+              "before": 7894.0,
+              "after": 7460.0
+            },
+            "talker_max_reserved_mib": {
+              "before": 7894.0,
+              "after": 7460.0
+            },
+            "talker_cache_mib": {
+              "before": 185.8,
+              "after": 80.1
+            },
+            "talker_cuda_ctx_mib": {
+              "before": 302.0,
+              "after": 302.0
+            }
           }
         },
         "base_06b": {
@@ -722,104 +917,55 @@
               "wp": 0.710907,
               "sha": "79fec7a3f9c09a3b"
             }
+          },
+          "stage_summary": {
+            "total_s": {
+              "before": 102.66,
+              "after": 101.66
+            },
+            "services_s": {
+              "before": 0.0,
+              "after": 0.0
+            },
+            "pipeline_s": {
+              "before": 70.95,
+              "after": 70.09
+            },
+            "http_warmup_s": {
+              "before": 31.71,
+              "after": 31.57
+            }
+          },
+          "alloc_summary": {
+            "talker_alloc_mib": {
+              "before": 5915.2,
+              "after": 5915.2
+            },
+            "talker_max_alloc_mib": {
+              "before": 7303.0,
+              "after": 7303.0
+            },
+            "talker_reserved_mib": {
+              "before": 5998.0,
+              "after": 5998.0
+            },
+            "talker_max_reserved_mib": {
+              "before": 7382.0,
+              "after": 7382.0
+            },
+            "talker_cache_mib": {
+              "before": 82.8,
+              "after": 82.8
+            },
+            "talker_cuda_ctx_mib": {
+              "before": 390.0,
+              "after": 390.0
+            }
           }
         }
       },
       "checks_ok": true,
       "errors": []
     }
-  },
-  "cold_start_server_ready_s": [
-    {
-      "label": "L4 · 0.6B\nCustomVoice",
-      "before": 97.66,
-      "after": 97.36
-    },
-    {
-      "label": "L4 · 1.7B\nVoiceDesign",
-      "before": 102.53,
-      "after": 101.98
-    },
-    {
-      "label": "L4 · 0.6B\nBase (Ctrl)",
-      "before": 102.66,
-      "after": 101.66
-    }
-  ],
-  "gpu_vram_peak_mib": [
-    {
-      "label": "CV\nTotal",
-      "before": 7426.0,
-      "after": 7032.0
-    },
-    {
-      "label": "CV\nTalker",
-      "before": 6120.0,
-      "after": 5726.0
-    },
-    {
-      "label": "VD\nTotal",
-      "before": 9154.0,
-      "after": 8720.0
-    },
-    {
-      "label": "VD\nTalker",
-      "before": 8196.0,
-      "after": 7762.0
-    },
-    {
-      "label": "Base\nTotal",
-      "before": 7568.0,
-      "after": 7568.0
-    },
-    {
-      "label": "Base\nTalker",
-      "before": 6388.0,
-      "after": 6388.0
-    }
-  ],
-  "host_ram_mib": [
-    {
-      "label": "CV\nTalker RSS",
-      "before": 2268.65,
-      "after": 2227.95
-    },
-    {
-      "label": "VD\nTalker RSS",
-      "before": 2467.35,
-      "after": 2424.35
-    },
-    {
-      "label": "Base\nTalker RSS",
-      "before": 2949.0,
-      "after": 2951.8
-    },
-    {
-      "label": "CV\nTotal RSS",
-      "before": 10992.7,
-      "after": 10950.2
-    },
-    {
-      "label": "VD\nTotal RSS",
-      "before": 11190.4,
-      "after": 11143.95
-    },
-    {
-      "label": "Base\nTotal RSS",
-      "before": 11660.0,
-      "after": 11659.5
-    }
-  ],
-  "gpu_equivalence": {
-    "http_wav_parity": "L4: byte-identical (CV 224,640 fr, VD 40,320 fr, Δ=0.0)",
-    "base_cloning_sanity": "L4: byte-identical (96,000 fr, Δ=0.0)",
-    "seedtts_control": "Untested",
-    "l4_pytest": "464 passed, 15 skipped (rc=0)"
-  },
-  "architecture_summary": {
-    "before_impact_3_desc": "L4 Server ready: CV 97.66→97.36s (-0.3%), VD 102.53→101.98s (-0.5%)",
-    "gpu_delta_line": "L4 VRAM: CV −394 MiB (−5.3% tot), VD −434 MiB (−4.7% tot)",
-    "gpu_base_parity_line": "L4 Base: 0 MiB steady VRAM Δ · byte-identical WAV",
-    "bottom_gpu_status": "L4 GPU: CV −394 / VD −434 MiB VRAM · Talker RSS −41 / −43 MiB · WAV byte-identical"
   }
 }
