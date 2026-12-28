@@ -1,0 +1,825 @@
+{
+  "schema_version": 2,
+  "pr": "sgl-project/sglang-omni#6753",
+  "base_commit": "a59fcc43341fd143e79ac5444ea63e4e2016be3b",
+  "head_commit": "4d2dfc67631917ea554e779cf7e6770ba6015943",
+  "protocol": "interleaved A1 -> B1 -> B2 -> A2, fresh servers, --vocoder.process vocoder, deterministic",
+  "status": "MEASURED",
+  "hardware_notes": "NVIDIA L4 (sm_89, 22.03 GiB, driver 580.82.07) · A100/H100 capacity refused",
+  "skus_attempted": [
+    "L4",
+    "A100",
+    "H100"
+  ],
+  "skus_measured": [
+    "L4"
+  ],
+  "skus_refused": [
+    {
+      "sku": "A100",
+      "reason": "Allocation refused (precondition failed)"
+    },
+    {
+      "sku": "H100",
+      "reason": "Allocation refused (precondition failed)"
+    }
+  ],
+  "static_speech_tokenizer_runtime": {
+    "checkpoint": "identical across 0.6B-CustomVoice / 1.7B-VoiceDesign / 0.6B-Base",
+    "file_bytes": 682293092,
+    "sha256_12": "836b7b357f5e",
+    "param_count": 170557441,
+    "params_by_dtype": {
+      "F32": 170557441
+    },
+    "bytes_by_dtype": {
+      "F32": 682229764
+    },
+    "dtype_breakdown": "100% F32 on disk (682,229,764 tensor bytes)",
+    "disk_bytes_0_6b_customvoice": 682293092
+  },
+  "per_sku": {
+    "L4": {
+      "env": {
+        "gpu_name": "NVIDIA L4",
+        "sm": "sm_89",
+        "vram_gib": 22.03,
+        "driver": "580.82.07",
+        "cuda": "13.0",
+        "torch": "2.14.1+cu130",
+        "cudnn": "92400",
+        "sglang": "1.0.0",
+        "transformers": "5.19.0",
+        "qwen_tts": "0.1.1",
+        "python": "3.12.3",
+        "base_commit": "a59fcc43341fd143e79ac5444ea63e4e2016be3b",
+        "patched_tree": "8ddc250d3c5168a557291812963685ca2af8fac8"
+      },
+      "pytest": {
+        "exit_code": 0,
+        "summary": "464 passed, 15 skipped, 4 warnings in 127.36s (0:02:07)"
+      },
+      "elapsed_s": 1552,
+      "static_tokenizers": {
+        "custom_voice_06b": {
+          "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+          "rev": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "rev8": "85e237c1",
+          "file_bytes": 682293092,
+          "sha256_12": "836b7b357f5e",
+          "param_count": 170557441,
+          "params_by_dtype": {
+            "F32": 170557441
+          },
+          "bytes_by_dtype": {
+            "F32": 682229764
+          }
+        },
+        "voice_design_17b": {
+          "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+          "rev": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+          "rev8": "5ecdb673",
+          "file_bytes": 682293092,
+          "sha256_12": "836b7b357f5e",
+          "param_count": 170557441,
+          "params_by_dtype": {
+            "F32": 170557441
+          },
+          "bytes_by_dtype": {
+            "F32": 682229764
+          }
+        },
+        "base_06b": {
+          "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+          "rev": "5d83992436eae1d760afd27aff78a71d676296fc",
+          "rev8": "5d839924",
+          "file_bytes": 682293092,
+          "sha256_12": "836b7b357f5e",
+          "param_count": 170557441,
+          "params_by_dtype": {
+            "F32": 170557441
+          },
+          "bytes_by_dtype": {
+            "F32": 682229764
+          }
+        }
+      },
+      "variants": {
+        "custom_voice_06b": {
+          "repeats": 2,
+          "summary": {
+            "ready_s": {
+              "before": 114.0,
+              "after": 114.5
+            },
+            "server_ready_s": {
+              "before": 97.66,
+              "after": 97.36
+            },
+            "synth_ms": {
+              "before": 18798.0,
+              "after": 18664.0
+            },
+            "total_vram_peak_mib": {
+              "before": 7426.0,
+              "after": 7032.0
+            },
+            "total_vram_steady_mib": {
+              "before": 7426.0,
+              "after": 7032.0
+            },
+            "talker_vram_peak_mib": {
+              "before": 6120.0,
+              "after": 5726.0
+            },
+            "talker_vram_steady_mib": {
+              "before": 6120.0,
+              "after": 5726.0
+            },
+            "vocoder_vram_peak_mib": {
+              "before": 1306.0,
+              "after": 1306.0
+            },
+            "talker_rss_mib": {
+              "before": 2268.65,
+              "after": 2227.95
+            },
+            "talker_hwm_mib": {
+              "before": 3414.3,
+              "after": 3415.1
+            },
+            "vocoder_rss_mib": {
+              "before": 2483.3,
+              "after": 2485.1
+            },
+            "total_rss_mib": {
+              "before": 10992.7,
+              "after": 10950.2
+            },
+            "total_hwm_mib": {
+              "before": 12317.3,
+              "after": 12317.05
+            }
+          },
+          "parity": {
+            "pair1": {
+              "exact_bytes": true,
+              "same_frames": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0,
+              "frames_a": 224640,
+              "frames_b": 224640
+            },
+            "pair2": {
+              "exact_bytes": true,
+              "same_frames": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0,
+              "frames_a": 224640,
+              "frames_b": 224640
+            }
+          },
+          "arms": {
+            "A1": {
+              "a": "Before",
+              "l": 2,
+              "o": [
+                "process-pipeline",
+                "stage-vocoder"
+              ],
+              "r": 114.0,
+              "sr": {
+                "total_s": 97.28,
+                "services_s": 0.0,
+                "pipeline_s": 67.7,
+                "http_warmup_s": 29.57
+              },
+              "ms": 18954.0,
+              "tvp": 7426.0,
+              "tvs": 7426.0,
+              "tkvp": 6120.0,
+              "tkvs": 6120.0,
+              "vvp": 1306.0,
+              "tkrss": 2269.9,
+              "tkhwm": 3414.9,
+              "vrss": 2483.6,
+              "trss": 10989.5,
+              "thwm": 12315.0,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 5692.7,
+                "max_alloc_mib": 5692.7,
+                "reserved_mib": 5878.0,
+                "max_reserved_mib": 5878.0
+              },
+              "wf": 224640,
+              "wp": 0.441376,
+              "sha": "e3d152cae67425a2"
+            },
+            "B1": {
+              "a": "After",
+              "l": 1,
+              "o": [
+                "stage-vocoder"
+              ],
+              "r": 114.0,
+              "sr": {
+                "total_s": 97.3,
+                "services_s": 0.0,
+                "pipeline_s": 67.51,
+                "http_warmup_s": 29.79
+              },
+              "ms": 18676.0,
+              "tvp": 7032.0,
+              "tvs": 7032.0,
+              "tkvp": 5726.0,
+              "tkvs": 5726.0,
+              "vvp": 1306.0,
+              "tkrss": 2229.2,
+              "tkhwm": 3415.4,
+              "vrss": 2485.8,
+              "trss": 10952.8,
+              "thwm": 12317.1,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 5363.7,
+                "max_alloc_mib": 5363.7,
+                "reserved_mib": 5484.0,
+                "max_reserved_mib": 5484.0
+              },
+              "wf": 224640,
+              "wp": 0.441376,
+              "sha": "e3d152cae67425a2"
+            },
+            "B2": {
+              "a": "After",
+              "l": 1,
+              "o": [
+                "stage-vocoder"
+              ],
+              "r": 115.0,
+              "sr": {
+                "total_s": 97.42,
+                "services_s": 0.0,
+                "pipeline_s": 67.63,
+                "http_warmup_s": 29.79
+              },
+              "ms": 18652.0,
+              "tvp": 7032.0,
+              "tvs": 7032.0,
+              "tkvp": 5726.0,
+              "tkvs": 5726.0,
+              "vvp": 1306.0,
+              "tkrss": 2226.7,
+              "tkhwm": 3414.8,
+              "vrss": 2484.4,
+              "trss": 10947.6,
+              "thwm": 12317.0,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 5363.7,
+                "max_alloc_mib": 5363.7,
+                "reserved_mib": 5484.0,
+                "max_reserved_mib": 5484.0
+              },
+              "wf": 224640,
+              "wp": 0.441376,
+              "sha": "e3d152cae67425a2"
+            },
+            "A2": {
+              "a": "Before",
+              "l": 2,
+              "o": [
+                "process-pipeline",
+                "stage-vocoder"
+              ],
+              "r": 114.0,
+              "sr": {
+                "total_s": 98.03,
+                "services_s": 0.0,
+                "pipeline_s": 68.1,
+                "http_warmup_s": 29.93
+              },
+              "ms": 18642.0,
+              "tvp": 7426.0,
+              "tvs": 7426.0,
+              "tkvp": 6120.0,
+              "tkvs": 6120.0,
+              "vvp": 1306.0,
+              "tkrss": 2267.4,
+              "tkhwm": 3413.7,
+              "vrss": 2483.0,
+              "trss": 10995.9,
+              "thwm": 12319.6,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 5692.7,
+                "max_alloc_mib": 5692.7,
+                "reserved_mib": 5878.0,
+                "max_reserved_mib": 5878.0
+              },
+              "wf": 224640,
+              "wp": 0.441376,
+              "sha": "e3d152cae67425a2"
+            }
+          }
+        },
+        "voice_design_17b": {
+          "repeats": 2,
+          "summary": {
+            "ready_s": {
+              "before": 119.0,
+              "after": 118.5
+            },
+            "server_ready_s": {
+              "before": 102.53,
+              "after": 101.98
+            },
+            "synth_ms": {
+              "before": 3790.0,
+              "after": 3818.0
+            },
+            "total_vram_peak_mib": {
+              "before": 9154.0,
+              "after": 8720.0
+            },
+            "total_vram_steady_mib": {
+              "before": 9154.0,
+              "after": 8720.0
+            },
+            "talker_vram_peak_mib": {
+              "before": 8196.0,
+              "after": 7762.0
+            },
+            "talker_vram_steady_mib": {
+              "before": 8196.0,
+              "after": 7762.0
+            },
+            "vocoder_vram_peak_mib": {
+              "before": 958.0,
+              "after": 958.0
+            },
+            "talker_rss_mib": {
+              "before": 2467.35,
+              "after": 2424.35
+            },
+            "talker_hwm_mib": {
+              "before": 5533.55,
+              "after": 5534.95
+            },
+            "vocoder_rss_mib": {
+              "before": 2484.0,
+              "after": 2482.9
+            },
+            "total_rss_mib": {
+              "before": 11190.4,
+              "after": 11143.95
+            },
+            "total_hwm_mib": {
+              "before": 14443.15,
+              "after": 14440.25
+            }
+          },
+          "parity": {
+            "pair1": {
+              "exact_bytes": true,
+              "same_frames": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0,
+              "frames_a": 40320,
+              "frames_b": 40320
+            },
+            "pair2": {
+              "exact_bytes": true,
+              "same_frames": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0,
+              "frames_a": 40320,
+              "frames_b": 40320
+            }
+          },
+          "arms": {
+            "A1": {
+              "a": "Before",
+              "l": 2,
+              "o": [
+                "process-pipeline",
+                "stage-vocoder"
+              ],
+              "r": 119.0,
+              "sr": {
+                "total_s": 102.74,
+                "services_s": 0.0,
+                "pipeline_s": 67.63,
+                "http_warmup_s": 35.11
+              },
+              "ms": 3774.0,
+              "tvp": 9154.0,
+              "tvs": 9154.0,
+              "tkvp": 8196.0,
+              "tkvs": 8196.0,
+              "vvp": 958.0,
+              "tkrss": 2466.8,
+              "tkhwm": 5533.5,
+              "vrss": 2483.6,
+              "trss": 11190.4,
+              "thwm": 14443.2,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 7708.2,
+                "max_alloc_mib": 7708.2,
+                "reserved_mib": 7894.0,
+                "max_reserved_mib": 7894.0
+              },
+              "wf": 40320,
+              "wp": 0.777313,
+              "sha": "ee0d5c75358afab1"
+            },
+            "B1": {
+              "a": "After",
+              "l": 1,
+              "o": [
+                "stage-vocoder"
+              ],
+              "r": 118.0,
+              "sr": {
+                "total_s": 102.15,
+                "services_s": 0.0,
+                "pipeline_s": 67.05,
+                "http_warmup_s": 35.09
+              },
+              "ms": 3812.0,
+              "tvp": 8720.0,
+              "tvs": 8720.0,
+              "tkvp": 7762.0,
+              "tkvs": 7762.0,
+              "vvp": 958.0,
+              "tkrss": 2424.3,
+              "tkhwm": 5535.2,
+              "vrss": 2482.4,
+              "trss": 11139.8,
+              "thwm": 14437.4,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 7379.9,
+                "max_alloc_mib": 7379.9,
+                "reserved_mib": 7460.0,
+                "max_reserved_mib": 7460.0
+              },
+              "wf": 40320,
+              "wp": 0.777313,
+              "sha": "ee0d5c75358afab1"
+            },
+            "B2": {
+              "a": "After",
+              "l": 1,
+              "o": [
+                "stage-vocoder"
+              ],
+              "r": 119.0,
+              "sr": {
+                "total_s": 101.82,
+                "services_s": 0.0,
+                "pipeline_s": 66.9,
+                "http_warmup_s": 34.92
+              },
+              "ms": 3824.0,
+              "tvp": 8720.0,
+              "tvs": 8720.0,
+              "tkvp": 7762.0,
+              "tkvs": 7762.0,
+              "vvp": 958.0,
+              "tkrss": 2424.4,
+              "tkhwm": 5534.7,
+              "vrss": 2483.4,
+              "trss": 11148.1,
+              "thwm": 14443.1,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 7379.9,
+                "max_alloc_mib": 7379.9,
+                "reserved_mib": 7460.0,
+                "max_reserved_mib": 7460.0
+              },
+              "wf": 40320,
+              "wp": 0.777313,
+              "sha": "ee0d5c75358afab1"
+            },
+            "A2": {
+              "a": "Before",
+              "l": 2,
+              "o": [
+                "stage-vocoder",
+                "process-pipeline"
+              ],
+              "r": 119.0,
+              "sr": {
+                "total_s": 102.31,
+                "services_s": 0.0,
+                "pipeline_s": 67.35,
+                "http_warmup_s": 34.96
+              },
+              "ms": 3806.0,
+              "tvp": 9154.0,
+              "tvs": 9154.0,
+              "tkvp": 8196.0,
+              "tkvs": 8196.0,
+              "vvp": 958.0,
+              "tkrss": 2467.9,
+              "tkhwm": 5533.6,
+              "vrss": 2484.4,
+              "trss": 11190.4,
+              "thwm": 14443.1,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 7708.2,
+                "max_alloc_mib": 7708.2,
+                "reserved_mib": 7894.0,
+                "max_reserved_mib": 7894.0
+              },
+              "wf": 40320,
+              "wp": 0.777313,
+              "sha": "ee0d5c75358afab1"
+            }
+          }
+        },
+        "base_06b": {
+          "repeats": 1,
+          "summary": {
+            "ready_s": {
+              "before": 120.0,
+              "after": 119.0
+            },
+            "server_ready_s": {
+              "before": 102.66,
+              "after": 101.66
+            },
+            "synth_ms": {
+              "before": 8520.0,
+              "after": 8505.0
+            },
+            "total_vram_peak_mib": {
+              "before": 8368.0,
+              "after": 7844.0
+            },
+            "total_vram_steady_mib": {
+              "before": 7568.0,
+              "after": 7568.0
+            },
+            "talker_vram_peak_mib": {
+              "before": 7656.0,
+              "after": 7656.0
+            },
+            "talker_vram_steady_mib": {
+              "before": 6388.0,
+              "after": 6388.0
+            },
+            "vocoder_vram_peak_mib": {
+              "before": 1180.0,
+              "after": 1180.0
+            },
+            "talker_rss_mib": {
+              "before": 2949.0,
+              "after": 2951.8
+            },
+            "talker_hwm_mib": {
+              "before": 3435.2,
+              "after": 3434.3
+            },
+            "vocoder_rss_mib": {
+              "before": 2468.3,
+              "after": 2465.7
+            },
+            "total_rss_mib": {
+              "before": 11660.0,
+              "after": 11659.5
+            },
+            "total_hwm_mib": {
+              "before": 12325.0,
+              "after": 12321.0
+            }
+          },
+          "parity": {
+            "pair1": {
+              "exact_bytes": true,
+              "same_frames": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0,
+              "frames_a": 96000,
+              "frames_b": 96000
+            }
+          },
+          "arms": {
+            "A1": {
+              "a": "Before",
+              "l": 2,
+              "o": [
+                "stage-vocoder",
+                "process-pipeline"
+              ],
+              "r": 120.0,
+              "sr": {
+                "total_s": 102.66,
+                "services_s": 0.0,
+                "pipeline_s": 70.95,
+                "http_warmup_s": 31.71
+              },
+              "ms": 8520.0,
+              "tvp": 8368.0,
+              "tvs": 7568.0,
+              "tkvp": 7656.0,
+              "tkvs": 6388.0,
+              "vvp": 1180.0,
+              "tkrss": 2949.0,
+              "tkhwm": 3435.2,
+              "vrss": 2468.3,
+              "trss": 11660.0,
+              "thwm": 12325.0,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 5915.2,
+                "max_alloc_mib": 7303.0,
+                "reserved_mib": 5998.0,
+                "max_reserved_mib": 7382.0
+              },
+              "wf": 96000,
+              "wp": 0.710907,
+              "sha": "79fec7a3f9c09a3b"
+            },
+            "B1": {
+              "a": "After",
+              "l": 2,
+              "o": [
+                "process-pipeline",
+                "stage-vocoder"
+              ],
+              "r": 119.0,
+              "sr": {
+                "total_s": 101.66,
+                "services_s": 0.0,
+                "pipeline_s": 70.09,
+                "http_warmup_s": 31.57
+              },
+              "ms": 8505.0,
+              "tvp": 7844.0,
+              "tvs": 7568.0,
+              "tkvp": 7656.0,
+              "tkvs": 6388.0,
+              "vvp": 1180.0,
+              "tkrss": 2951.8,
+              "tkhwm": 3434.3,
+              "vrss": 2465.7,
+              "trss": 11659.5,
+              "thwm": 12321.0,
+              "kv": {
+                "tokens": 32768,
+                "gib": 3.5
+              },
+              "cs": {
+                "process": "process-pipeline",
+                "alloc_mib": 5915.2,
+                "max_alloc_mib": 7303.0,
+                "reserved_mib": 5998.0,
+                "max_reserved_mib": 7382.0
+              },
+              "wf": 96000,
+              "wp": 0.710907,
+              "sha": "79fec7a3f9c09a3b"
+            }
+          }
+        }
+      },
+      "checks_ok": true,
+      "errors": []
+    }
+  },
+  "cold_start_server_ready_s": [
+    {
+      "label": "L4 · 0.6B\nCustomVoice",
+      "before": 97.66,
+      "after": 97.36
+    },
+    {
+      "label": "L4 · 1.7B\nVoiceDesign",
+      "before": 102.53,
+      "after": 101.98
+    },
+    {
+      "label": "L4 · 0.6B\nBase (Ctrl)",
+      "before": 102.66,
+      "after": 101.66
+    }
+  ],
+  "gpu_vram_peak_mib": [
+    {
+      "label": "CV\nTotal",
+      "before": 7426.0,
+      "after": 7032.0
+    },
+    {
+      "label": "CV\nTalker",
+      "before": 6120.0,
+      "after": 5726.0
+    },
+    {
+      "label": "VD\nTotal",
+      "before": 9154.0,
+      "after": 8720.0
+    },
+    {
+      "label": "VD\nTalker",
+      "before": 8196.0,
+      "after": 7762.0
+    },
+    {
+      "label": "Base\nTotal",
+      "before": 7568.0,
+      "after": 7568.0
+    },
+    {
+      "label": "Base\nTalker",
+      "before": 6388.0,
+      "after": 6388.0
+    }
+  ],
+  "host_ram_mib": [
+    {
+      "label": "CV\nTalker RSS",
+      "before": 2268.65,
+      "after": 2227.95
+    },
+    {
+      "label": "VD\nTalker RSS",
+      "before": 2467.35,
+      "after": 2424.35
+    },
+    {
+      "label": "Base\nTalker RSS",
+      "before": 2949.0,
+      "after": 2951.8
+    },
+    {
+      "label": "CV\nTotal RSS",
+      "before": 10992.7,
+      "after": 10950.2
+    },
+    {
+      "label": "VD\nTotal RSS",
+      "before": 11190.4,
+      "after": 11143.95
+    },
+    {
+      "label": "Base\nTotal RSS",
+      "before": 11660.0,
+      "after": 11659.5
+    }
+  ],
+  "gpu_equivalence": {
+    "http_wav_parity": "L4: byte-identical (CV 224,640 fr, VD 40,320 fr, Δ=0.0)",
+    "base_cloning_sanity": "L4: byte-identical (96,000 fr, Δ=0.0)",
+    "seedtts_control": "Untested",
+    "l4_pytest": "464 passed, 15 skipped (rc=0)"
+  },
+  "architecture_summary": {
+    "before_impact_3_desc": "L4 Server ready: CV 97.66→97.36s (-0.3%), VD 102.53→101.98s (-0.5%)",
+    "gpu_delta_line": "L4 VRAM: CV −394 MiB (−5.3% tot), VD −434 MiB (−4.7% tot)",
+    "gpu_base_parity_line": "L4 Base: 0 MiB steady VRAM Δ · byte-identical WAV",
+    "bottom_gpu_status": "L4 GPU: CV −394 / VD −434 MiB VRAM · Talker RSS −41 / −43 MiB · WAV byte-identical"
+  }
+}
