@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "pr": "sgl-project/sglang-omni#6752",
+  "fixes_issue": "#3967",
+  "base_commit": "e8d5e645741e886d2bee484c63e3d9c21034d240",
+  "head_commit": "de3f8576ff3a82eef71e5423e9b1672b2990523e",
+  "patched_tree": "5e637b17a69f2089db3cb361c0ee052fd0887c95",
+  "protocol": "Single-GPU masked system CUDA (CUDA_HOME/CUDA_PATH unset, isolated PATH, sitecustomize /usr/local/cuda mask); aligned cu13 wheels (nvcc 13.0.88, crt 13.0.88, runtime 13.0.96, cccl 13.0.85, CUDART_VERSION 13000); FlashInfer 0.7.4 RMSNorm CUDA JIT (FLASHINFER_USE_CUDA_NORM=1) FP16 [32, 4096] vs FP32 reference; warm reload in fresh subprocess (median of 10 runs).",
+  "skus": [
+    {
+      "sku": "T4",
+      "status": "measured",
+      "env": {
+        "gpu_name": "Tesla T4",
+        "sm": "sm_75",
+        "sm_version": 75,
+        "vram_gib": 14.56,
+        "driver": "580.82.07",
+        "python": "3.12.3",
+        "torch": "2.14.1+cu130",
+        "torch_cuda": "13.0",
+        "flashinfer": "0.7.4",
+        "cuda_major": 13,
+        "nvcc_wheel": "13.0.88",
+        "crt_wheel": "13.0.88",
+        "runtime_wheel": "13.0.96",
+        "cccl_wheel": "13.0.85",
+        "nvvm_wheel": "13.0.88",
+        "cublas_wheel": "13.1.1.3",
+        "curand_wheel": "10.4.0.35",
+        "nvcc_release": "13.0",
+        "cudart_version": 13000,
+        "unit_before": "12 failed, 6 passed in 0.18s",
+        "unit_after": "18 passed in 0.21s",
+        "mask_mode": "env_path_plus_harness_system_cuda_mask",
+        "host_had_system_cuda": true,
+        "inside_mask_system_cuda_exists": true
+      },
+      "before": {
+        "cuda_home": null,
+        "nvcc": null,
+        "jit_failed": true,
+        "jit_error_type": "RuntimeError",
+        "jit_error_snippet": "Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist",
+        "fail_ms": 9242.13
+      },
+      "discovery": {
+        "derived_cuda_home": "~/.cache/sglang-omni/cuda-home-cu13",
+        "flashinfer_cuda_arch_list": "7.5",
+        "flashinfer_use_cuda_norm": "1",
+        "symlinks_verified": true,
+        "apply_defaults_cold_ms": 3839.95,
+        "stage_a_lookup_check_cold_ms": 7.8,
+        "stage_b_mirror_cold_ms": 2.07,
+        "derive_cold_total_ms": 9.87,
+        "stage_a_lookup_check_warm_ms": 7.06,
+        "stage_b_mirror_warm_ms": 0.83,
+        "derive_warm_total_ms": 7.88,
+        "cold_trials_ms": [
+          15.74,
+          9.87,
+          9.35
+        ],
+        "warm_trials_ms": [
+          8.41,
+          7.71,
+          8.04,
+          7.68,
+          7.88
+        ]
+      },
+      "cold_jit": {
+        "op": "flashinfer.norm.rmsnorm",
+        "dtype": "float16",
+        "shape": [
+          32,
+          4096
+        ],
+        "cold_jit_ms": 69043.18,
+        "cold_jit_s": 69.043,
+        "max_abs_err": 0.0009765625,
+        "mean_abs_err": 1.4901161193847656e-08,
+        "allclose_ok": true,
+        "ninja_count": 1,
+        "ninja_has_derived_home": true,
+        "ninja_has_wheel_dir": false,
+        "ninja_has_system_cuda": false,
+        "ninja_cuda_line": "cuda_home = ~/.cache/sglang-omni/cuda-home-cu13",
+        "so_info": {
+          "name": "norm.so",
+          "mtime": 1798488509.3380103,
+          "size_bytes": 1582672,
+          "needed_cuda_libs": [
+            "0x0000000000000001 (NEEDED)             Shared library: [libcudart.so.13]"
+          ]
+        },
+        "ok": true
+      },
+      "warm_jit": {
+        "ok": true,
+        "warm_jit_load_first_call_ms": 23.11,
+        "recompiled": false,
+        "warm_exec_wall_median_ms": 0.0565,
+        "warm_exec_wall_p95_ms": 0.2189,
+        "warm_exec_gpu_event_median_ms": 0.035,
+        "max_abs_err": 0.0009765625,
+        "runs": 10
+      },
+      "mixed_guard": {
+        "rejected": true,
+        "nvcc_ver": "13.0.88",
+        "fake_runtime_ver": "13.5.76",
+        "fake_cudart_version": 13050,
+        "reject_median_ms": 5.33,
+        "reject_min_ms": 5.14,
+        "trials_ms": [
+          7.29,
+          5.16,
+          5.14,
+          5.44,
+          5.33
+        ],
+        "diagnostic_snippet": "CUDA wheel version mismatch in <site-packages>/nvidia/cu13: nvidia-cuda-nvcc 13.0.88 (nvcc 13.0) and nvidia-cuda-runtime 13.5.76 (CUDART_VERSION 13050, CUDA 13.5). Install a matching toolkit using uv pip install --target toolchain 'cuda-toolkit[nvcc,cudart,cccl]==13.0.*' and prepend toolchain to PYTHONPATH, or set CUDA_HOME to a matching "
+      },
+      "asr": {
+        "status": "partial_or_failed",
+        "model": "Qwen/Qwen3-ASR-0.6B",
+        "rev": "5eb14417",
+        "wav_fixture": "tests/data/query_to_draw.wav",
+        "install_s": 50,
+        "download_s": 28,
+        "asr_mask_mode": "env_path_plus_sitecustomize_system_cuda_mask",
+        "cold": {
+          "ready": false,
+          "wall_ready_s": 241,
+          "server_ready_s": null,
+          "services_s": null,
+          "pipeline_s": null,
+          "http_warmup_s": null,
+          "derived_cuda_home_logged": true,
+          "tx_ok": false,
+          "tx_http": "",
+          "tx_ms": null,
+          "tx_text": "",
+          "error_tail": "2026-12-28 20:12:45,222 - INFO - core.py:635 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_f16_dtype_kv_f16_dtype_o_f16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f1"
+        },
+        "warm": null,
+        "reason": "exceeded 240s poll cap during FlashInfer attention JIT"
+      }
+    },
+    {
+      "sku": "L4",
+      "status": "measured",
+      "env": {
+        "gpu_name": "NVIDIA L4",
+        "sm": "sm_89",
+        "sm_version": 89,
+        "vram_gib": 22.03,
+        "driver": "580.82.07",
+        "python": "3.12.3",
+        "torch": "2.14.1+cu130",
+        "torch_cuda": "13.0",
+        "flashinfer": "0.7.4",
+        "cuda_major": 13,
+        "nvcc_wheel": "13.0.88",
+        "crt_wheel": "13.0.88",
+        "runtime_wheel": "13.0.96",
+        "cccl_wheel": "13.0.85",
+        "nvvm_wheel": "13.0.88",
+        "cublas_wheel": "13.1.1.3",
+        "curand_wheel": "10.4.0.35",
+        "nvcc_release": "13.0",
+        "cudart_version": 13000,
+        "unit_before": "12 failed, 6 passed in 0.14s",
+        "unit_after": "18 passed in 0.19s",
+        "mask_mode": "env_path_plus_harness_system_cuda_mask",
+        "host_had_system_cuda": true,
+        "inside_mask_system_cuda_exists": true
+      },
+      "before": {
+        "cuda_home": null,
+        "nvcc": null,
+        "jit_failed": true,
+        "jit_error_type": "RuntimeError",
+        "jit_error_snippet": "Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist",
+        "fail_ms": 7821.3
+      },
+      "discovery": {
+        "derived_cuda_home": "~/.cache/sglang-omni/cuda-home-cu13",
+        "flashinfer_cuda_arch_list": "8.9",
+        "flashinfer_use_cuda_norm": "1",
+        "symlinks_verified": true,
+        "apply_defaults_cold_ms": 3725.53,
+        "stage_a_lookup_check_cold_ms": 7.19,
+        "stage_b_mirror_cold_ms": 1.97,
+        "derive_cold_total_ms": 9.16,
+        "stage_a_lookup_check_warm_ms": 6.48,
+        "stage_b_mirror_warm_ms": 0.8,
+        "derive_warm_total_ms": 7.28,
+        "cold_trials_ms": [
+          13.52,
+          9.16,
+          8.91
+        ],
+        "warm_trials_ms": [
+          7.37,
+          7.37,
+          7.23,
+          7.28,
+          7.24
+        ]
+      },
+      "cold_jit": {
+        "op": "flashinfer.norm.rmsnorm",
+        "dtype": "float16",
+        "shape": [
+          32,
+          4096
+        ],
+        "cold_jit_ms": 42590.06,
+        "cold_jit_s": 42.59,
+        "max_abs_err": 0.00048828125,
+        "mean_abs_err": 5.587935447692871e-09,
+        "allclose_ok": true,
+        "ninja_count": 1,
+        "ninja_has_derived_home": true,
+        "ninja_has_wheel_dir": false,
+        "ninja_has_system_cuda": false,
+        "ninja_cuda_line": "cuda_home = ~/.cache/sglang-omni/cuda-home-cu13",
+        "so_info": {
+          "name": "norm.so",
+          "mtime": 1798487969.8089716,
+          "size_bytes": 1517136,
+          "needed_cuda_libs": [
+            "0x0000000000000001 (NEEDED)             Shared library: [libcudart.so.13]"
+          ]
+        },
+        "ok": true
+      },
+      "warm_jit": {
+        "ok": true,
+        "warm_jit_load_first_call_ms": 20.12,
+        "recompiled": false,
+        "warm_exec_wall_median_ms": 0.0601,
+        "warm_exec_wall_p95_ms": 0.1201,
+        "warm_exec_gpu_event_median_ms": 0.0369,
+        "max_abs_err": 0.00048828125,
+        "runs": 10
+      },
+      "mixed_guard": {
+        "rejected": true,
+        "nvcc_ver": "13.0.88",
+        "fake_runtime_ver": "13.5.76",
+        "fake_cudart_version": 13050,
+        "reject_median_ms": 4.75,
+        "reject_min_ms": 4.6,
+        "trials_ms": [
+          6.89,
+          4.87,
+          4.75,
+          4.68,
+          4.6
+        ],
+        "diagnostic_snippet": "CUDA wheel version mismatch in <site-packages>/nvidia/cu13: nvidia-cuda-nvcc 13.0.88 (nvcc 13.0) and nvidia-cuda-runtime 13.5.76 (CUDART_VERSION 13050, CUDA 13.5). Install a matching toolkit using uv pip install --target toolchain 'cuda-toolkit[nvcc,cudart,cccl]==13.0.*' and prepend toolchain to PYTHONPATH, or set CUDA_HOME to a matching "
+      },
+      "asr": {
+        "status": "partial_or_failed",
+        "model": "Qwen/Qwen3-ASR-0.6B",
+        "rev": "5eb14417",
+        "wav_fixture": "tests/data/query_to_draw.wav",
+        "install_s": 15,
+        "download_s": 10,
+        "asr_mask_mode": "env_path_plus_sitecustomize_system_cuda_mask",
+        "cold": {
+          "ready": false,
+          "wall_ready_s": 241,
+          "server_ready_s": null,
+          "services_s": null,
+          "pipeline_s": null,
+          "http_warmup_s": null,
+          "derived_cuda_home_logged": true,
+          "tx_ok": false,
+          "tx_http": "",
+          "tx_ms": null,
+          "tx_text": "",
+          "error_tail": "Capturing batches (bs=8 avail_mem=6.43 GB):   0%|          | 0/8 [00:00<?, ?it/s]2026-12-28 20:03:40,229 - INFO - core.py:635 - flashinfer.jit: Building JIT module batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_id"
+        },
+        "warm": null,
+        "reason": "exceeded 240s poll cap during FlashInfer attention JIT"
+      }
+    },
+    {
+      "sku": "A100",
+      "status": "allocation_refused",
+      "note": "Allocation refused (0.00 CU)"
+    },
+    {
+      "sku": "H100",
+      "status": "allocation_refused",
+      "note": "Allocation refused (0.00 CU)"
+    },
+    {
+      "sku": "G4",
+      "status": "allocation_refused",
+      "note": "Allocation refused (0.00 CU)"
+    }
+  ]
+}
